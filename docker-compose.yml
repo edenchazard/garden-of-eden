@@ -75,7 +75,7 @@ services:
       context: .
       dockerfile: ./Dockerfile.dev
       args:
-        TESTING: "true"
+        TESTING: 'true'
     command: sh -c "tail -f /dev/null"
     depends_on:
       testdb:
@@ -116,7 +116,11 @@ services:
       - MYSQL_USER=${MYSQL_USER}
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      test:
+        [
+          'CMD-SHELL',
+          'mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent',
+        ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -128,7 +132,7 @@ services:
   testredis:
     image: redis:8-alpine
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ['CMD', 'redis-cli', 'ping']
       interval: 5s
       timeout: 5s
       retries: 20
