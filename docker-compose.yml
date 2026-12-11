@@ -35,7 +35,7 @@ services:
       - internal
 
   db:
-    image: mariadb:10.9
+    image: mariadb:13.1
     tty: true
     volumes:
       - dbdata:/var/lib/mysql
@@ -50,7 +50,7 @@ services:
       - internal
 
   redis:
-    image: redis:7.4-alpine
+    image: redis:8-alpine
     ports:
       - 6379:6379
     networks:
@@ -75,7 +75,7 @@ services:
       context: .
       dockerfile: ./Dockerfile.dev
       args:
-        TESTING: 'true'
+        TESTING: "true"
     command: sh -c "tail -f /dev/null"
     depends_on:
       testdb:
@@ -106,7 +106,7 @@ services:
       - test
 
   testdb:
-    image: mariadb:10.9
+    image: mariadb:13.1
     tty: true
     tmpfs:
       - /var/lib/mysql
@@ -116,11 +116,7 @@ services:
       - MYSQL_USER=${MYSQL_USER}
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
     healthcheck:
-      test:
-        [
-          'CMD-SHELL',
-          'mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent',
-        ]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -130,9 +126,9 @@ services:
           - db
 
   testredis:
-    image: redis:7.4-alpine
+    image: redis:8-alpine
     healthcheck:
-      test: ['CMD', 'redis-cli', 'ping']
+      test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 5s
       retries: 20
