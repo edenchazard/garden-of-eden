@@ -119,7 +119,7 @@ services:
       test:
         [
           'CMD-SHELL',
-          'mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent',
+          'mariadb-admin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent',
         ]
       interval: 5s
       timeout: 5s
