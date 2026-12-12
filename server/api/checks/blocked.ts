@@ -10,9 +10,9 @@ import type { JWT } from 'next-auth/jwt';
 export default defineEventHandler(async (event) => {
   const { clientSecret, accessTokenPassword } = useRuntimeConfig();
 
-  let username: string | null = null;
-  let accessToken: string | null = null;
-  let userId: number | null = null;
+  let username: string;
+  let accessToken: string;
+  let userId: number;
 
   const querySchema = z.object({
     userId: z.coerce.number().optional(),

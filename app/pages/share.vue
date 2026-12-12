@@ -153,9 +153,9 @@
               class="grid grid-cols-[repeat(auto-fit,327px)] gap-4 justify-center"
             >
               <li
-                class="flex flex-col gap-2 items-center"
                 v-for="variant in animatedBannerVariants"
                 :key="variant.value"
+                class="flex flex-col gap-2 items-center"
               >
                 <ShareScrollBannerPreview
                   :params="animatedBannerOptions"
@@ -264,8 +264,8 @@
 
           <div
             v-if="authData?.user"
-            class="space-y-2"
             id="animated-banner-links"
+            class="space-y-2"
           >
             <div class="flex items-center gap-2">
               <label for="animated-327x61-direct">Direct:</label>
