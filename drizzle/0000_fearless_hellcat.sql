@@ -1,5 +1,5 @@
 CREATE TABLE `hatchery` (
-	`code` char(5) NOT NULL COLLATE 'utf8mb3_bin',
+	`code` char(5) NOT NULL COLLATE 'utf8mb4_bin',
 	`user_id` mediumint unsigned NOT NULL,
 	`in_seed_tray` boolean NOT NULL DEFAULT false,
 	`in_garden` boolean NOT NULL DEFAULT false,
