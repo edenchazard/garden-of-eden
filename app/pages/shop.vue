@@ -356,7 +356,7 @@ async function handleItem(item: Item) {
       'You are about to finish reading a fortune.',
       'You may see at least one Staterae in the cave this week.',
       "There's always another dragon.",
-      "The early Pykarys gets the shiniest trinket.",
+      "The early Pikarys gets the shiniest trinket.",
       "A hug from a Jollyheart is always the right size.",
       "It's okay to ask for help.",
       "Als je dit kan lezen, kan je Nederlands of heb het zojuist vertaald.",
